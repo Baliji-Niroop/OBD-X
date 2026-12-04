@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obd-predictive-maintenance"
+version = "1.0.0"
+description = "Explainable OBD-II health screening, fault findings, and interactive dashboard"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Baliji Niroop" }]
+keywords = ["obd", "automotive", "diagnostic", "dashboard", "streamlit"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "scikit-learn",
+    "streamlit",
+    "plotly",
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic",
+    "sqlalchemy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx"]
+hardware = ["obd>=0.7.2", "pyserial>=3.5"]
+can = ["python-can>=4.3", "cantools>=39"]
+
+[project.urls]
+Homepage = "https://github.com/Baliji-Niroop/OBD-II-X"
+Repository = "https://github.com/Baliji-Niroop/OBD-II-X"
+Issues = "https://github.com/Baliji-Niroop/OBD-II-X/issues"
+
+[project.scripts]
+obd-diagnosis = "obd_predictive.analysis.obd_diagnosis:main"
+obd-make-samples = "obd_predictive.analysis.make_sample_data:main"
+intellidrive-api = "obd_predictive.server.api:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
