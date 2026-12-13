@@ -603,3 +603,19 @@ class TelemetryTests(unittest.TestCase):
         invalid = validate_record(invalid)
         self.assertEqual(stale.validity, TelemetryQuality.STALE)
         self.assertEqual(invalid.validity, TelemetryQuality.INVALID)
+
+
+def test_can_decode_skips_unknown_frames():
+    from datetime import datetime, timezone
+    from types import SimpleNamespace
+
+    from obd_predictive.acquisition.can_adapter import CANAdapter, CANInterfaceConfig
+
+    class Database:
+        def get_message_by_frame_id(self, frame_id):
+            raise KeyError(frame_id)
+
+    adapter = CANAdapter(CANInterfaceConfig(channel="can0", bitrate=500000))
+    adapter._database = Database()
+    message = SimpleNamespace(arbitration_id=0x123, data=b"\x00")
+    assert adapter._decode(message, datetime.now(timezone.utc)) == []

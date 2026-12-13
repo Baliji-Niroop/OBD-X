@@ -6,7 +6,7 @@ export function saveBlob(blob: Blob, filename: string): void {
   document.body.append(link)
   link.click()
   link.remove()
-  URL.revokeObjectURL(url)
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 export function timestampSlug(date = new Date()): string {

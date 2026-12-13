@@ -62,7 +62,7 @@ class SourceRequest(BaseModel):
         if value is None or not value.strip():
             return None
         value = value.strip()
-        if SERIAL_PORT_PATTERN.match(value):
+        if SERIAL_PORT_PATTERN.match(value) and ".." not in value:
             return value
         network = NETWORK_PORT_PATTERN.match(value)
         if network and 0 < int(network.group(2)) <= 65535:
@@ -591,7 +591,11 @@ async def telemetry_socket(websocket: WebSocket) -> None:
     await websocket.accept()
     service: AcquisitionService = app.state.acquisition
     queue = await service.subscribe(powertrain)
-    disconnect = asyncio.create_task(websocket.receive())
+    async def wait_for_disconnect() -> None:
+        while (await websocket.receive())["type"] != "websocket.disconnect":
+            pass
+
+    disconnect = asyncio.create_task(wait_for_disconnect())
     try:
         while True:
             batch = asyncio.create_task(queue.get())

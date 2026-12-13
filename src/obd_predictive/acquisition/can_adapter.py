@@ -171,13 +171,17 @@ class CANAdapter(BaseAdapter):
     def _decode(self, message: object, timestamp: datetime) -> list[TelemetryRecord]:
         if self._database is None:
             return []
-        decoded = self._database.decode_message(
-            message.arbitration_id,
-            message.data,
-        )
-        message_definition = self._database.get_message_by_frame_id(
-            message.arbitration_id
-        )
+        try:
+            message_definition = self._database.get_message_by_frame_id(
+                message.arbitration_id
+            )
+            decoded = self._database.decode_message(
+                message.arbitration_id,
+                message.data,
+            )
+        except (KeyError, ValueError):
+            # Frames absent from the DBC, or with a malformed payload, are skipped.
+            return []
         message_name = message_definition.name
         mappings = [
             mapping

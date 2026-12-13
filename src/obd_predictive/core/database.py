@@ -183,6 +183,8 @@ def _migrate_alert_columns(engine: Engine) -> None:
                 default = " DEFAULT 'UNKNOWN'"
             elif column.name == "confidence":
                 default = " DEFAULT 0"
+            elif column.name == "acknowledged":
+                default = " DEFAULT 0"
             elif column.name in {"evidence", "recommended_action"}:
                 default = " DEFAULT ''"
             connection.exec_driver_sql(

@@ -110,7 +110,11 @@ def match_columns(columns: list[str]) -> tuple[dict[str, str], list[str]]:
                 if normalized == p:
                     ranked.append((0, column))
                     break
-                if p in normalized:
+                # Short aliases such as "ect" must match whole words, not "detected".
+                contained = (
+                    f" {p} " in f" {normalized} " if len(p) <= 3 else p in normalized
+                )
+                if contained:
                     ranked.append((1, column))
                     break
                 words = p.split()

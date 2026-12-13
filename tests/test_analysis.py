@@ -176,3 +176,10 @@ class OBDAnalysisTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_short_alias_does_not_match_inside_words():
+    from obd_predictive.analysis.obd_analysis import match_columns
+
+    matches, _ = match_columns(["Detected DTC count", "Engine Coolant Temperature"])
+    assert matches["coolant_c"] == "Engine Coolant Temperature"
