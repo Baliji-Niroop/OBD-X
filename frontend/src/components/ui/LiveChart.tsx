@@ -12,8 +12,11 @@ function niceTicks(low: number, high: number, count: number): number[] {
   const norm = raw / magnitude
   const step = (norm < 1.5 ? 1 : norm < 3 ? 2 : norm < 7 ? 5 : 10) * magnitude
   const ticks: number[] = []
-  for (let value = Math.floor(low / step) * step; value <= high + step * 0.001; value += step) {
-    ticks.push(Number(value.toFixed(10)))
+  // Start at or below the lowest value and end at or above the highest, so the line stays inside the plot.
+  const first = Math.floor(low / step + 1e-9)
+  const last = Math.max(first + 1, Math.ceil(high / step - 1e-9))
+  for (let index = first; index <= last; index += 1) {
+    ticks.push(Number((index * step).toFixed(10)))
   }
   return ticks
 }
