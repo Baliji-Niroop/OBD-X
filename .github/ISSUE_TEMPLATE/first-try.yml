@@ -1,0 +1,42 @@
+name: I tried OBD-X
+description: Tell me what worked and what was confusing. Five minutes is enough.
+title: "First try: "
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out the VIN, number plate, names and location.
+  - type: dropdown
+    id: source
+    attributes:
+      label: What did you use?
+      options:
+        - Built-in simulator
+        - CSV log
+        - ELM327 adapter on a real vehicle
+    validations:
+      required: true
+  - type: dropdown
+    id: started
+    attributes:
+      label: Did it start by following the README?
+      options:
+        - "Yes, first time"
+        - "Yes, after some trouble"
+        - "No"
+    validations:
+      required: true
+  - type: textarea
+    id: confusing
+    attributes:
+      label: What was the most confusing part?
+    validations:
+      required: true
+  - type: textarea
+    id: useful
+    attributes:
+      label: Was anything useful? What would you want next?
+  - type: input
+    id: setup
+    attributes:
+      label: Your computer, and your car and adapter if you used one
+      placeholder: "Windows 11; 2018 petrol hatchback; USB ELM327"

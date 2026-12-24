@@ -2,18 +2,46 @@
 
 [![ci](https://github.com/Baliji-Niroop/OBD-X/actions/workflows/ci.yml/badge.svg)](https://github.com/Baliji-Niroop/OBD-X/actions/workflows/ci.yml)
 
-**Offline OBD-II vehicle diagnostics and health screening**
+**See what your car's engine data is saying, on your own computer.**
 
-OBD-X is a local, offline vehicle-data screening application. One process
-serves a React dashboard and a FastAPI service on `http://127.0.0.1:8000`.
-Readings come from a built-in simulator or from a real ELM327 OBD-II adapter.
-OBD-II CSV logs can be scored in the dashboard, the Streamlit analyzer, or the
-CLI. It is not a certified diagnostic or safety system.
+OBD-X is an offline app for viewing and screening vehicle data. Start the
+built-in simulator, upload an OBD-II CSV log from a phone app, or connect an
+ELM327 adapter. You get a live dashboard, alerts that show their evidence, and a
+health report you can save as a PDF.
 
-> **Status:** The simulator, reports, CSV scoring, PDF export and trip
-> recording are software-tested. The OBD-II source is tested only with fake
-> drivers. No physical adapter or vehicle has been tested on this project. CAN,
-> EV/BMS live acquisition and predictive-failure modeling are not implemented.
+![OBD-X overview page running on simulated data](docs/images/overview.png)
+
+| Alert with its evidence | Health report |
+|---|---|
+| ![Overheating alert on simulated data](docs/images/safety-alert.png) | ![Health report on simulated data](docs/images/health-report.png) |
+
+*All screenshots use simulated data.*
+
+> **Status:** the simulator, CSV reports, PDF export and trip recording are
+> covered by automated tests. **The ELM327 connection has not been tested on a
+> real adapter or vehicle yet.** OBD-X is a screening tool, not a certified
+> diagnostic or safety system.
+
+## Quick start (Windows)
+
+You need [Git](https://git-scm.com/), [Python 3.10+](https://www.python.org/)
+and [Node.js](https://nodejs.org/).
+
+```powershell
+git clone https://github.com/Baliji-Niroop/OBD-X.git
+cd OBD-X
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\Run_Dashboard.bat
+```
+
+The first start takes longer because it installs and builds the dashboard. Your
+browser then opens `http://127.0.0.1:8000`. On the **Connect** page, start the
+**Built-in simulator**, then open **Overview**. Choose the **Overheating**
+scenario and wait about a minute to see an alert.
+
+**Want to help?** [Test it on a car](docs/hardware/REAL_VEHICLE_TEST.md), or
+[try it and tell me what was confusing](https://github.com/Baliji-Niroop/OBD-X/issues/new/choose).
 
 ## What is implemented
 
@@ -117,8 +145,8 @@ Double-click `Run_Dashboard.bat`, or run it from the project root. It:
 1. finds `.venv\Scripts\python.exe` (or `python` on PATH) and checks that the
    backend imports;
 2. installs dashboard dependencies with `npm ci` when `frontend\node_modules`
-   is missing, then builds the dashboard on every start. If the build fails, it
-   uses the previous build when one exists;
+   is missing, then builds the dashboard when its source has changed. If the
+   build fails, it uses the previous build when one exists;
 3. refuses to start if port 8000 is already in use;
 4. starts one server window and opens `http://127.0.0.1:8000`.
 

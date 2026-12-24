@@ -1,0 +1,22 @@
+name: Something is broken
+description: Report a bug.
+title: "Bug: "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Please leave out the VIN, number plate, names and location.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Windows, Python and Node.js versions, and any error text

@@ -37,6 +37,7 @@ interface does not imply a tested vehicle integration.
 - [Hardware Documentation](HARDWARE_DOCUMENTATION.md) — OBD-II standard, ELM327, CAN/EV status
 - [Safety and hardware integration](hardware/HARDWARE_INTEGRATION.md)
 - [OBD adapter readiness](hardware/OBD_ADAPTER_COMPATIBILITY.md)
+- [Real-vehicle test: procedure and results](hardware/REAL_VEHICLE_TEST.md)
 - [CAN receive/DBC boundary](hardware/CAN_INTEGRATION.md)
 - [EV/BMS integration boundary](hardware/EV_BMS_INTEGRATION.md)
 

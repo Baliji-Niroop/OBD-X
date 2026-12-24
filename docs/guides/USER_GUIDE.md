@@ -13,8 +13,8 @@ starts one server window and opens `http://127.0.0.1:8000`. The page works
 without an internet connection. Close the server window to stop the app. If the
 launcher reports that port 8000 is in use, close the other OBD-X window first.
 
-The app starts on the built-in simulator, so graphs fill in within a few
-seconds.
+The app starts with no data source. Open **Connect**, find **Built-in simulator**
+and start it. Graphs fill in within a few seconds.
 
 ## CSV screening in Streamlit
 
@@ -66,20 +66,20 @@ Maintenance is an informational page; it holds no maintenance records.
 Open **Connect** (every role; it is the first item in the sidebar, and the app opens on it until a source is connected).
 
 - **Built-in simulator.** Generated engine and battery signals. It is the
-  the quickest way to try the app and needs no hardware. While it is active you can pick a fault
+  quickest way to try the app and needs no hardware. While it is active you can pick a fault
   scenario: normal operation, overheating, low voltage, rough idle, or battery
   degradation. A scenario takes effect on the next sample. Overheating ramps
   coolant up over time from the moment you select it.
 - **OBD-II adapter.** An ELM327 adapter on a serial port (USB, or Bluetooth when
-  the operating system creates a COM port for it). WiFi adapters are not listed
-  in the port picker. Install the
+  the operating system creates a COM port for it). For a Wi-Fi
+  adapter, use the **Network adapter** card and enter its address instead. Install the
   support once with `.\.venv\Scripts\python.exe -m pip install -e ".[hardware]"`,
   plug in the adapter, choose its port (or **Auto-detect**) and press
   **Connect**. The page shows the port list and updates it on its own. If the
   support is not installed, the card says so and shows the install command.
 
 If a connection attempt fails, the page shows the reason and the source that was
-running before keeps running. **Disconnect** switches back to the simulator. If
+running before keeps running. **Disconnect** stops the source; the app then waits for you to choose another. If
 an adapter stops answering while it is the active source, the app retries with
 a growing delay (up to 10 seconds) and shows the status **ERROR** or
 **CONNECTING** until it recovers.

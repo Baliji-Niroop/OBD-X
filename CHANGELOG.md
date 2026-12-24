@@ -15,6 +15,11 @@ The three dated sections below, up to 1.0.0, are part of this release.
   database migration default.
 - Trend projections round the same way on every platform.
 - Repository links and a broken documentation link.
+- `Run_Dashboard.bat` no longer reports a failed install on the first run when
+  the install succeeded.
+- Chart lines stay inside the plot instead of running over the title.
+- The simulator's engine speed follows its road speed, and its rough-idle
+  scenario is stationary, so the report can detect it.
 
 ### 1.1.0 work: light redesign and connect-first flow, 2026-12-04
 

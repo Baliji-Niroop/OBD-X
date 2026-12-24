@@ -37,9 +37,9 @@ The adapter only reads. It exposes no way to send arbitrary commands. Adapter
 discovery by serial port does not prove OBD compatibility.
 
 The port list shows serial devices only. A Bluetooth ELM327 appears in it when
-the operating system creates a serial (COM) port for it. A WiFi ELM327 is not
-listed, and the page has no field for a network address, so WiFi adapters
-cannot be selected in the current interface. Neither case has been tested.
+the operating system creates a serial (COM) port for it. A Wi-Fi ELM327 is not
+listed; enter its address and port in the **Network adapter** card instead.
+Neither case has been tested with real hardware.
 
 ## Verification status
 
