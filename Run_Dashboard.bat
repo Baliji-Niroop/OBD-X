@@ -27,18 +27,20 @@ if errorlevel 1 (
 where npm >nul 2>nul
 if errorlevel 1 goto :no_node
 
-if not exist "%~dp0frontend\node_modules\vite" (
-    echo Installing dashboard dependencies...
-    pushd "%~dp0frontend"
-    call npm.cmd ci
-    set "NPM_STATUS=%errorlevel%"
-    popd
-    if not "%NPM_STATUS%"=="0" (
-        echo Installing the dashboard dependencies failed.
-        pause
-        exit /b 1
-    )
+rem Keep this outside a ( ) block: cmd expands %NPM_STATUS% when it reads the
+rem whole block, so the result of npm would be checked before npm has run.
+if exist "%~dp0frontend\node_modules\vite" goto :deps_ready
+echo Installing dashboard dependencies...
+pushd "%~dp0frontend"
+call npm.cmd ci
+set "NPM_STATUS=%errorlevel%"
+popd
+if not "%NPM_STATUS%"=="0" (
+    echo Installing the dashboard dependencies failed.
+    pause
+    exit /b 1
 )
+:deps_ready
 
 set "NEEDS_BUILD=0"
 if not exist "%~dp0frontend\dist\index.html" set "NEEDS_BUILD=1"
