@@ -492,7 +492,8 @@ def estimate_trends(logs: list[LogAnalysis], interval_days: float | None) -> lis
             estimate = "already at/past the screening limit"
         elif toward and slope != 0:
             target = limit if direction != "positive" or slope > 0 else -limit
-            days = (target - current) / slope
+            # Drop floating-point noise so a .5 value rounds the same on every platform.
+            days = round((target - current) / slope, 6)
             estimate = f"about {days:.0f} days" if days >= 0 else "no forward crossing projected"
         else:
             estimate = "no crossing projected from this trend"
