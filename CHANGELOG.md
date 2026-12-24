@@ -1,8 +1,24 @@
 # Changelog
 
-## Unreleased - light redesign and connect-first flow, 2026-12-04
+## 1.1.0 - 2026-12-24
 
-### Changed
+The three dated sections below, up to 1.0.0, are part of this release.
+
+### Added
+
+- GitHub Actions runs the Python tests on Linux and Windows, checks the
+  documentation links, and lints and builds the dashboard.
+
+### Fixed
+
+- CAN decode crash, WebSocket disconnect handling, CSV alias matching and the
+  database migration default.
+- Trend projections round the same way on every platform.
+- Repository links and a broken documentation link.
+
+### 1.1.0 work: light redesign and connect-first flow, 2026-12-04
+
+#### Changed
 
 - The dashboard uses a light neutral theme with soft per-signal icon tiles,
   press and hover animations, and a custom SVG chart and gauge. The chart
@@ -23,7 +39,7 @@
 - `Run_Dashboard.bat` rebuilds the dashboard only when the sources changed and
   opens the browser as soon as the API answers.
 
-### Added
+#### Added
 
 - `GET /api/v1/source?rescan=true`; the serial-port list is otherwise cached for
   5 seconds. `GET /api/v1/telemetry/history?include_simulated=false` and
@@ -32,7 +48,7 @@
   `socket://host:port` address (422).
 - An error boundary that offers a reload when a page cannot load.
 
-### Fixed
+#### Fixed
 
 - The old setup wizard offered simulator scenarios the API rejects (`lean`,
   `ev_thermal`) and never listed detected serial ports.
@@ -41,9 +57,9 @@
   service started with no source; they now select the simulator explicitly, and
   a new test pins the no-source default. The suite runs in about 6 seconds.
 
-## Unreleased - one local app, 2026-12-03
+### 1.1.0 work: one local app, 2026-12-03
 
-### Added
+#### Added
 
 - One local, offline server: the API, the telemetry WebSocket and the built
   dashboard run in one process at `http://127.0.0.1:8000`. `Run_Dashboard.bat`
@@ -66,7 +82,7 @@
   `analysis/` packages; documents are grouped into `guides/`, `architecture/`,
   `hardware/` and `project/`.
 
-### Changed
+#### Changed
 
 - The dashboard no longer has a sample-snapshot mode; data always comes from the
   active source.
@@ -78,24 +94,22 @@
 - At most one trip per vehicle can be active.
 - Alerts that start during a cooldown are announced when the cooldown ends.
 
-### Removed
+#### Removed
 
 - `GET /api/v1/connection`, `GET /api/v1/telemetry/live` and
   `POST /api/v1/trips/{trip_id}/telemetry`. Clients no longer post telemetry.
 - The separate React dev-server step from the launcher. `npm run dev` remains
   for development, pinned to port 5173.
 
-### Known limits
+#### Known limits
 
 - The OBD-II source has been tested with fake drivers only; no physical adapter
   or vehicle has been tested.
-- `npm run lint` cannot run on the development machine because Windows
-  Application Control blocks Oxlint's native binding, so lint is unverified.
 - The project `.venv` runs pandas 3.1.1 because a newer build was blocked on the
   development machine; `pandas` is not pinned in `pyproject.toml`.
 - Open audit items are listed in [the audit](docs/audit/AUDIT.md).
 
-## Earlier unreleased - OBD-X audit and correctness
+### 1.1.0 work: OBD-X audit and correctness
 
 - Reproduced and fixed stale safety-alert input, negative fuel-trim trend
   projection, and signed battery-power integration across zero.

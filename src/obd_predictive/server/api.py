@@ -163,7 +163,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="OBD-X API",
-    version="1.0.0",
+    version="1.1.0",
     description="Local dual-powertrain vehicle monitoring and screening API.",
     lifespan=lifespan,
 )
