@@ -1,6 +1,8 @@
 # OBD-X
 
-**Intelligent Vehicle Diagnostics, Monitoring and Predictive Maintenance Platform**
+[![ci](https://github.com/Baliji-Niroop/OBD-X/actions/workflows/ci.yml/badge.svg)](https://github.com/Baliji-Niroop/OBD-X/actions/workflows/ci.yml)
+
+**Offline OBD-II vehicle diagnostics and health screening**
 
 OBD-X is a local, offline vehicle-data screening application. One process
 serves a React dashboard and a FastAPI service on `http://127.0.0.1:8000`.
@@ -195,10 +197,9 @@ npm.cmd ci
 npm.cmd run build
 ```
 
-`npm.cmd run lint` is configured, but in the current Windows environment
-Oxlint's native binding is blocked by Application Control. Lint is therefore
-unverified; a failed run is not counted as a pass. Current measured results and
-limits are in [test results](docs/guides/TESTING_AND_VALIDATION.md).
+GitHub Actions runs the Python tests on Linux and Windows, checks the
+documentation links, and lints and builds the dashboard. Current measured
+results and limits are in [test results](docs/guides/TESTING_AND_VALIDATION.md).
 
 ## Hardware readiness and safety boundary
 

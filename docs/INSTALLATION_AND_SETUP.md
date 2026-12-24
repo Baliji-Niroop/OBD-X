@@ -18,8 +18,8 @@
 
 ```powershell
 # 1. Clone the repository
-git clone https://github.com/Baliji-Niroop/OBD-II-X.git
-cd "OBD-II X"
+git clone https://github.com/Baliji-Niroop/OBD-X.git
+cd OBD-X
 
 # 2. Create a Python virtual environment
 python -m venv .venv

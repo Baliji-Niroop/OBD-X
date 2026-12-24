@@ -107,7 +107,7 @@ Modern vehicles expose a rich stream of diagnostic data via the SAE J1979 / ISO 
 └─────────────────────────────────────────────────────────────┘
 ```
 
-Full architecture detail is in [SYSTEM_ARCHITECTURE.md](architecture/SYSTEM_ARCHITECTURE.md).
+Full architecture detail is in [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md).
 
 ---
 

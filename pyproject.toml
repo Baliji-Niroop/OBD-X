@@ -40,9 +40,9 @@ hardware = ["obd>=0.7.2", "pyserial>=3.5"]
 can = ["python-can>=4.3", "cantools>=39"]
 
 [project.urls]
-Homepage = "https://github.com/Baliji-Niroop/OBD-II-X"
-Repository = "https://github.com/Baliji-Niroop/OBD-II-X"
-Issues = "https://github.com/Baliji-Niroop/OBD-II-X/issues"
+Homepage = "https://github.com/Baliji-Niroop/OBD-X"
+Repository = "https://github.com/Baliji-Niroop/OBD-X"
+Issues = "https://github.com/Baliji-Niroop/OBD-X/issues"
 
 [project.scripts]
 obd-diagnosis = "obd_predictive.analysis.obd_diagnosis:main"
