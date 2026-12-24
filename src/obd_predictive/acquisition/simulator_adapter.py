@@ -15,6 +15,9 @@ from obd_predictive.core.telemetry import (
     TelemetrySource,
 )
 
+# Engine speed per km/h with the car held in one gear: 48 km/h is about 1,900 rpm.
+RPM_PER_KPH = 40.0
+
 FAULT_MODES = ("normal", "overheat", "low_voltage", "rough_idle", "ev_degradation")
 
 
@@ -44,7 +47,8 @@ def _ice_values(index: float, mode: str, elapsed_s: float) -> dict[str, tuple[fl
     voltage = 14.2 + 0.1 * math.sin(index / 15)
     stft = 1.5 * math.sin(index / 6)
     ltft = 0.5 + 0.2 * math.sin(index / 40)
-    rpm = 900 + 600 * math.sin(index / 8)
+    speed = 48 + 12 * math.sin(index / 10)
+    rpm = speed * RPM_PER_KPH
     load = 30 + 15 * math.sin(index / 9)
 
     if mode == "overheat":
@@ -52,13 +56,14 @@ def _ice_values(index: float, mode: str, elapsed_s: float) -> dict[str, tuple[fl
     elif mode == "low_voltage":
         voltage = 13.0 + 0.15 * math.sin(index / 15)
     elif mode == "rough_idle":
+        speed = 0.0
         rpm = 780 + 180 * math.sin(index * 0.9)
         stft = 6 * math.sin(index / 3)
         ltft = 5.5 + 0.5 * math.sin(index / 20)
         load = 35 + 10 * math.sin(index / 3)
 
     return {
-        "speed_kph": (48 + 12 * math.sin(index / 10), "km/h"),
+        "speed_kph": (speed, "km/h"),
         "rpm": (rpm, "rpm"),
         "coolant_c": (coolant, "°C"),
         "voltage_v": (voltage, "V"),

@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi.testclient import TestClient
 
+from obd_predictive.acquisition.simulator_adapter import _ice_values
 from obd_predictive.server.api import app
 from obd_predictive.server.report import MIN_SAMPLES, build_live_report
 
@@ -64,3 +65,17 @@ def test_report_endpoint_without_data() -> None:
         response = client.get("/api/v1/report", params={"powertrain": "ICE"})
     assert response.status_code == 200
     assert response.json()["available"] is False
+
+
+def test_simulated_rough_idle_is_stationary_and_reported() -> None:
+    start = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
+    rows: list[Row] = []
+    for index in range(90):
+        values = _ice_values(index, "rough_idle", index)
+        assert values["speed_kph"][0] == 0
+        rows += [Row(key, value, start + timedelta(seconds=index)) for key, (value, _unit) in values.items()]
+
+    report = build_live_report(rows, "ICE")
+
+    assert report["scores"]["Engine / Idle"] < 100
+    assert any(finding["system"] == "Engine / Idle" for finding in report["findings"])

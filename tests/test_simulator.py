@@ -1,7 +1,7 @@
 import asyncio
 import time
 
-from obd_predictive.acquisition.simulator_adapter import SimulatorAdapter, SimulatorFaults, _ice_values
+from obd_predictive.acquisition.simulator_adapter import RPM_PER_KPH, SimulatorAdapter, SimulatorFaults, _ice_values
 from obd_predictive.core.telemetry import Powertrain
 
 
@@ -36,3 +36,12 @@ def test_two_adapters_share_one_clock() -> None:
     second = _first_batch(SimulatorAdapter(Powertrain.ICE, faults))
 
     assert abs(first["rpm"] - second["rpm"]) < 20
+
+
+def test_engine_speed_follows_road_speed_and_never_drops_below_idle() -> None:
+    for index in range(300):
+        values = _ice_values(index, "normal", 0.0)
+        speed, rpm = values["speed_kph"][0], values["rpm"][0]
+        assert abs(rpm / speed - RPM_PER_KPH) < 1e-9
+        assert rpm > 1000
+
