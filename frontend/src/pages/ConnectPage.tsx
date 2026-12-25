@@ -19,7 +19,7 @@ import type { LastSource } from '../utils/source'
 const SCENARIOS: Record<string, { label: string; description: string }> = {
   normal: { label: 'Normal operation', description: 'All signals in typical ranges.' },
   overheat: { label: 'Overheating', description: 'Coolant or battery temperature climbs over time.' },
-  low_voltage: { label: 'Low voltage', description: 'Control module voltage sits near 13 V.' },
+  low_voltage: { label: 'Low voltage', description: 'Charging voltage falls to about 11.2 V over half a minute.' },
   rough_idle: { label: 'Rough idle', description: 'Unstable RPM with large fuel-trim swings.' },
   ev_degradation: { label: 'Battery degradation', description: 'Hotter battery and weaker power response.' },
 }

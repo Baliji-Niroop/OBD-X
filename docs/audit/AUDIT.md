@@ -221,7 +221,7 @@ device compatibility. `pandas` is not pinned (see N-4).
 | pytest, HTTPX | Test suite and FastAPI TestClient |
 
 Frontend dependencies are declared in `frontend/package.json` and pinned by
-`frontend/package-lock.json`: React, React DOM, Recharts, lucide-react, Vite
+`frontend/package-lock.json`: React, React DOM, lucide-react, Vite
 with the React plugin, TypeScript and Oxlint. The unused `framer-motion`
 dependency was removed earlier.
 

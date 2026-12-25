@@ -104,14 +104,14 @@ Output: HealthReport (JSON) or PDF (ReportLab)
 Steps:
 1. Query telemetry for the window.
 2. For each signal: compute mean, std, min, max.
-3. Score against per-signal threshold ranges (0–100 per signal, weighted average per system).
+3. Start each system at 100 and subtract points per finding; overall health is the lowest system score, at most 64 with a critical finding.
 4. Run scikit-learn Isolation Forest on the numeric matrix; count anomaly flags.
 5. Compose findings list (evidence strings).
 6. Write plain-text report.
 7. If PDF requested: compose ReportLab canvas with header, findings, signal plots.
 ```
 
-Health score labels: Good (85–100), Fair (70–84), Degraded (50–69), Poor (<50).
+Health score labels: GOOD (85–100), FAIR (65–84), POOR (below 65).
 
 ---
 

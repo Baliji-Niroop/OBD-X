@@ -29,9 +29,9 @@ Idle is scored only when there are at least 10 plausible idle samples. The code 
 
 ## Scoring
 
-Each supported system starts at `100`. Rule findings subtract `5` for info, `15` for warning, and `30` for critical. The system score is floored at `0`, and overall health is the rounded average of the supported systems. Missing systems are excluded rather than assumed healthy.
+Each supported system starts at `100`. Rule findings subtract `5` for info, `15` for warning, and `30` for critical. The system score is floored at `0`, and overall health is the lowest score among the supported systems. A critical finding in a scored system caps overall health at `64`. Missing systems are excluded rather than assumed healthy.
 
-Overall labels are GOOD at `85` or higher, FAIR from `65` through `84`, and POOR below `65`. The label comes only from the average score, so a log can show a few warnings and still be GOOD.
+Overall labels are GOOD at `85` or higher, FAIR from `65` through `84`, and POOR below `65`. One faulty system therefore lowers the overall label even when the others are healthy. A single warning leaves that system at `85`, which is still GOOD.
 
 ## Anomaly detection
 

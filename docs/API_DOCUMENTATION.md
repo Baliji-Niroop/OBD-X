@@ -344,7 +344,7 @@ Sets the fault mode for the built-in simulator.
 { "mode": "overheat" }
 ```
 
-**Available modes:** `normal` | `overheat` | `lean` | `low_voltage` | `ev_thermal`
+**Available modes:** `normal` | `overheat` | `low_voltage` | `rough_idle` | `ev_degradation`
 
 ---
 

@@ -38,6 +38,14 @@ def test_two_adapters_share_one_clock() -> None:
     assert abs(first["rpm"] - second["rpm"]) < 20
 
 
+def test_fault_scenarios_reach_their_live_alert_limits() -> None:
+    limits = {"overheat": ("coolant_c", 105.0, max), "low_voltage": ("voltage_v", 11.5, min)}
+    for mode, (parameter, limit, worst) in limits.items():
+        values = [_ice_values(second, mode, second)[parameter][0] for second in range(60)]
+        assert worst(values + [limit]) != limit, f"{mode} never crosses {limit}"
+        assert all((value > limit) == (mode == "overheat") for value in values[45:]), f"{mode} does not stay past {limit}"
+
+
 def test_engine_speed_follows_road_speed_and_never_drops_below_idle() -> None:
     for index in range(300):
         values = _ice_values(index, "normal", 0.0)

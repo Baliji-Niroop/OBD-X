@@ -74,9 +74,9 @@ Generates synthetic telemetry at approximately 1 Hz. Supports ICE and EV profile
 |---|---|
 | `normal` | Nominal signal values |
 | `overheat` | `coolant_c` ramped above 105 °C |
-| `lean` | `stft_pct` elevated to +28 %, simulating a vacuum leak |
-| `low_voltage` | `voltage_v` dropped to 11.0 V |
-| `ev_thermal` | `battery_temp_c` elevated above 46 °C |
+| `low_voltage` | `voltage_v` falls from 14.2 V to about 11.2 V in 30 seconds |
+| `rough_idle` | Vehicle stationary, unstable `rpm`, larger fuel-trim swings |
+| `ev_degradation` | Warmer battery and weaker `battery_power_kw` |
 
 All simulated data has `source = "SIMULATED"` and `validity = "VALID"` unless a fault scenario explicitly marks a value as estimated.
 

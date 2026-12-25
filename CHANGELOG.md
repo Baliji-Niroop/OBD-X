@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Overall health is now the lowest system score, not the average, and a critical
+  finding caps it at 64 (POOR). Healthy systems no longer hide a faulty one.
+
+### Fixed
+
+- The simulator's low-voltage scenario falls below the 11.5 V alert limit, so it
+  raises a live alert.
+- Documentation: score labels, simulator scenario names, and a chart library that
+  is no longer used.
+
 ## 1.1.0 - 2026-12-24
 
 The three dated sections below, up to 1.0.0, are part of this release.

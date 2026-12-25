@@ -11,6 +11,7 @@ from matplotlib.image import imread
 import pandas as pd
 
 from obd_predictive.analysis.obd_analysis import (
+    Finding,
     LogAnalysis,
     analyze_log,
     estimate_trends,
@@ -71,6 +72,16 @@ class OBDAnalysisTests(unittest.TestCase):
         log = LogAnalysis(self.root / "unscored.csv", pd.DataFrame(), {})
         self.assertEqual(health_summary(log), (None, "Not scored (no supported sensor data)"))
 
+    def test_healthy_systems_do_not_hide_a_faulty_one(self) -> None:
+        scores = {"Cooling": 70, "Charging / Battery": 100, "Fuel system": 100, "Engine / Idle": 100}
+        warnings = [Finding("Cooling", "warning", "t", "e", "x", 15)] * 2
+        log = LogAnalysis(self.root / "warned.csv", pd.DataFrame(), {}, scores=scores, findings=warnings)
+        self.assertEqual(health_summary(log), (70, "FAIR"))
+
+        critical = [Finding("Cooling", "critical", "t", "e", "x", 30)]
+        log = LogAnalysis(self.root / "critical.csv", pd.DataFrame(), {}, scores=scores, findings=critical)
+        self.assertEqual(health_summary(log), (64, "POOR"))
+
     def test_bundled_logs_have_trends_and_expected_latest_score(self) -> None:
         sample_dir = Path(__file__).resolve().parents[1] / "data" / "sample"
         logs = [analyze_log(sample_dir / f"session_{number}.csv") for number in range(1, 6)]
@@ -79,7 +90,7 @@ class OBDAnalysisTests(unittest.TestCase):
         self.assertIn("Coolant peak", trends)
         self.assertIn("Running voltage", trends)
         self.assertIn("Fuel trim", trends)
-        self.assertEqual(health_summary(logs[-1]), (85, "GOOD"))
+        self.assertEqual(health_summary(logs[-1]), (70, "FAIR"))
 
     def test_synthetic_csv_is_marked_as_demo_data(self) -> None:
         path = self.write_csv(

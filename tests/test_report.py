@@ -57,7 +57,7 @@ def test_overheating_log_lowers_cooling_score() -> None:
     report = build_live_report(_rows(60, 117.0), "ICE")
     assert report["scores"]["Cooling"] < 100
     assert any(finding["system"] == "Cooling" for finding in report["findings"])
-    assert report["overall"]["score"] < 100
+    assert report["overall"] == {"score": 64, "label": "POOR"}
 
 
 def test_report_endpoint_without_data() -> None:

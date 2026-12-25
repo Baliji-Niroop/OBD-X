@@ -60,7 +60,7 @@ Choose **Built-in simulator** and a scenario on **Connect**. It requires no hard
 |---|---|
 | `normal` | Healthy ICE or EV operation |
 | `overheat` | Coolant temperature rising above 105 °C |
-| `low_voltage` | Control module voltage sitting near 13 V |
+| `low_voltage` | Charging voltage falling below 11.5 V |
 | `rough_idle` | Unstable RPM with large fuel-trim swings (ICE) |
 | `ev_degradation` | Hotter battery and weaker power response (EV) |
 
@@ -177,7 +177,7 @@ Navigate to **Reports**.
 
 The live report analyzes the last 10 minutes (configurable via API) of stored telemetry. It shows:
 
-- **Overall score** (0 – 100) with a label (Good / Fair / Degraded / Poor).
+- **Overall score** (0 – 100) with a label (GOOD / FAIR / POOR).
 - **System scores** — per-subsystem breakdown.
 - **Findings** — specific signal deviations with evidence strings.
 - **Anomaly note** — count of Isolation Forest anomaly flags in the window.

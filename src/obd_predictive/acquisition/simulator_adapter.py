@@ -54,7 +54,7 @@ def _ice_values(index: float, mode: str, elapsed_s: float) -> dict[str, tuple[fl
     if mode == "overheat":
         coolant = 92 + min(elapsed_s * 0.4, 22) + 1.5 * math.sin(index / 18)
     elif mode == "low_voltage":
-        voltage = 13.0 + 0.15 * math.sin(index / 15)
+        voltage = 14.2 - min(elapsed_s * 0.1, 3.0) + 0.05 * math.sin(index / 15)
     elif mode == "rough_idle":
         speed = 0.0
         rpm = 780 + 180 * math.sin(index * 0.9)

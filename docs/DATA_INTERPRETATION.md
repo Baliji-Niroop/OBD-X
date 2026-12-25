@@ -205,14 +205,13 @@ LTFT is a slow-adapting learned offset. It represents the ECU's accumulated corr
 
 ## Health Score Interpretation
 
-The health report generates a score from 0 to 100 for each system:
+The health report generates a score from 0 to 100 for each system. The overall score is the lowest system score, and a critical finding caps it at 64:
 
 | Score range | Label | Meaning |
 |---|---|---|
-| 85 – 100 | Good | No anomalies detected in the analysis window. |
-| 70 – 84 | Fair | Minor deviations from expected ranges. Worth monitoring. |
-| 50 – 69 | Degraded | Multiple signals outside nominal ranges. Recommend inspection. |
-| Below 50 | Poor | Significant anomalies detected. Seek professional diagnosis. |
+| 85 – 100 | GOOD | At most one warning in any system. |
+| 65 – 84 | FAIR | Two warnings in one system. Worth checking. |
+| Below 65 | POOR | A critical finding, or three or more warnings in one system. Seek professional diagnosis. |
 
 **Important:** Health scores are computed from a short analysis window (default 10 minutes) of simulated or logged data. They are not predictive of failure. A score of 85 does not mean the vehicle is 85 % reliable.
 

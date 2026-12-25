@@ -506,10 +506,16 @@ def estimate_trends(logs: list[LogAnalysis], interval_days: float | None) -> lis
 
 
 def health_summary(log: LogAnalysis) -> tuple[int | None, str]:
-    """Compute the rounded overall health value and a simple GOOD/FAIR/POOR label."""
+    """Return the overall health value and a simple GOOD/FAIR/POOR label.
+
+    The overall value is the lowest system score, so healthy systems cannot hide a faulty one.
+    Any critical finding in a scored system caps it below FAIR.
+    """
     if not log.scores:
         return None, "Not scored (no supported sensor data)"
-    score = round(sum(log.scores.values()) / len(log.scores))
+    score = min(log.scores.values())
+    if any(finding.severity == "critical" and finding.system in log.scores for finding in log.findings):
+        score = min(score, FAIR_SCORE_MIN - 1)
     label = "GOOD" if score >= GOOD_SCORE_MIN else "FAIR" if score >= FAIR_SCORE_MIN else "POOR"
     return score, label
 
@@ -549,7 +555,8 @@ def build_report(
         "-" * 68,
         "Each supported system starts at 100. Generic rule findings subtract 15 points for a warning,",
         "30 for critical, or 5 for informational. The system score is floored at 0. Overall health is",
-        "the rounded mean of supported systems only; unsupported systems are excluded, not treated as healthy.",
+        f"the lowest supported system score, and at most {FAIR_SCORE_MIN - 1} when there is a critical finding.",
+        "Unsupported systems are excluded, not treated as healthy.",
         "Cooling uses coolant temperature; Charging/Battery uses voltage; Fuel uses STFT/LTFT;",
         "Engine/Idle uses RPM and, when present, vehicle speed to identify idle samples.",
         "Anomaly flags do not change health scores. Limits are generic screening defaults in obd_analysis.py.",

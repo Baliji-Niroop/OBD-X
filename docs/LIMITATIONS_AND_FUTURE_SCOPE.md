@@ -46,7 +46,7 @@ This is a software engineering portfolio project. It demonstrates:
 - **Data engineering**: SQLAlchemy ORM, Isolation Forest anomaly detection, ReportLab PDF generation.
 - **Safety-critical design patterns**: debounce, hysteresis, and cooldown in the alert engine to prevent alert fatigue.
 - **Role-based UI**: Three user roles with distinct page sets, all gated client-side.
-- **Testing**: 59 pytest tests covering API, alert engine, report engine, and data models.
+- **Testing**: pytest tests covering API, alert engine, report engine, and data models.
 
 It does not demonstrate a production-ready diagnostic tool and should not be used as one.
 

@@ -157,6 +157,6 @@ These boundaries are stated clearly because misrepresenting them in professional
 
 ## Resume Project Description
 
-> **OBD-X** — Automotive diagnostics and monitoring platform built with FastAPI (Python), React 19 (TypeScript), and SQLite. Implements WebSocket-based live telemetry streaming, a configurable rule-based safety alert engine with hysteresis and debounce, trip recording with computed summary metrics, PDF health report generation, and a Recharts engineering dashboard. Supports ICE and EV signal profiles via a built-in fault-injection simulator, with an optional ELM327 OBD-II adapter source. Fully local: no cloud dependencies, no data egress.
+> **OBD-X** — Automotive diagnostics and monitoring platform built with FastAPI (Python), React 19 (TypeScript), and SQLite. Implements WebSocket-based live telemetry streaming, a configurable rule-based safety alert engine with hysteresis and debounce, trip recording with computed summary metrics, PDF health report generation, and an engineering dashboard with custom SVG charts. Supports ICE and EV signal profiles via a built-in fault-injection simulator, with an optional ELM327 OBD-II adapter source. Fully local: no cloud dependencies, no data egress.
 
 **Tech keywords for ATS:** FastAPI, Uvicorn, React, TypeScript, Vite, SQLAlchemy, SQLite, Pydantic, pandas, scikit-learn, Isolation Forest, WebSocket, OBD-II, ELM327, Python, PDF generation, automotive diagnostics.
